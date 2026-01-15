@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taniti Tourism - Discover Paradise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #2c5aa0;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .search-bar {
+            background-color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 200px;
+            font-size: 0.9rem;
+        }
+
+        .search-bar button {
+            background-color: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(44, 90, 160, 0.7), rgba(44, 90, 160, 0.7)), url('image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%2387ceeb" width="1200" height="400"/><path fill="%2334a853" d="M0 200 Q300 150 600 200 T1200 200 L1200 400 L0 400Z" opacity="0.7"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero button {
+            background-color: #ffd700;
+            color: #2c5aa0;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .hero button:hover {
+            background-color: #ffed4e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            background-color: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #2c5aa0;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .filter-section {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-section select,
+        .filter-section input {
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .filter-section button {
+            background-color: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .filter-section button:hover {
+            background-color: #1e4278;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: #2c5aa0;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-category {
+            display: inline-block;
+            background-color: #e8f4f8;
+            color: #2c5aa0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .card-price {
+            color: #34a853;
+            font-weight: bold;
+        }
+
+        .card-rating {
+            color: #ffd700;
+        }
+
+        .card-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .card-buttons button {
+            flex: 1;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #34a853;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2d8e47;
+        }
+
+        .btn-secondary {
+            background-color: #e8f4f8;
+            color: #2c5aa0;
+            border: 1px solid #2c5aa0;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d0e8f2;
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background-color: #f0f8ff;
+            padding: 1.5rem;
+            border-left: 4px solid #2c5aa0;
+            border-radius: 4px;
+        }
+
+        .info-card h3 {
+            color: #2c5aa0;
+            margin-bottom: 1rem;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .contact-info div {
+            padding: 1.5rem;
+            background-color: #f0f8ff;
+            border-radius: 8px;
+        }
+
+        .contact-info h3 {
+            color: #2c5aa0;
+            margin-bottom: 1rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        footer {
+            background-color: #2c5aa0;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            color: #34a853;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .modal-content ul {
+            text-align: left;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-content button {
+            background-color: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modal-content button:hover {
+            background-color: #1e4278;
+        }
+
+        .list-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .list-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            align-items: flex-start;
+        }
+
+        .list-item-image {
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .list-item-content {
+            flex: 1;
+        }
+
+        .list-item-content h3 {
+            color: #2c5aa0;
+            margin-bottom: 0.5rem;
+        }
+
+        .list-item-content p {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .list-item-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .list-item-buttons button {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .text-section {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .text-section h3 {
+            color: #2c5aa0;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .text-section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .text-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .logistics-info {
+            background-color: #f0f8ff;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .logistics-info strong {
+            color: #2c5aa0;
+        }
+
+        .location-badge {
+            display: inline-block;
+            background-color: #e3f2fd;
+            color: #2c5aa0;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Taniti Tourism</div>
+        <nav>
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('attractions')">Attractions</a>
+            <a href="#" onclick="showPage('accommodations')">Accommodations</a>
+            <a href="#" onclick="showPage('practical')">Practical Info</a>
+            <a href="#" onclick="showPage('contact')">Contact</a>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search...">
+                <button onclick="performSearch()">Search</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>Welcome to Taniti</h1>
+            <p>Discover Paradise</p>
+            <button onclick="showPage('attractions')">Explore Attractions</button>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Popular Attractions</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-image">🤿 Snorkeling Tour</div>
+                        <div class="card-content">
+                            <div class="card-title">Snorkeling Tour</div>
+                            <span class="card-category">Activities</span>
+                            <div class="card-description">Explore vibrant coral reefs and tropical marine life with our guided snorkeling tour.</div>
+                            <div class="card-info">
+                                <span class="card-price">$45-65</span>
+                                <span class="card-rating">⭐ 4.5 stars</span>
+                            </div>
+                            <div class="card-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('Snorkeling Tour')">Book Now</button>
+                                <button class="btn-secondary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">🌋 Volcano Hike</div>
+                        <div class="card-content">
+                            <div class="card-title">Volcano Hike</div>
+                            <span class="card-category">Nature</span>
+                            <div class="card-description">Guided trek to Taniti's active volcano with stunning panoramic views of the island.</div>
+                            <div class="card-info">
+                                <span class="card-price">$50-75</span>
+                                <span class="card-rating">⭐ 4.8 stars</span>
+                            </div>
+                            <div class="card-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('Volcano Hike')">Book Now</button>
+                                <button class="btn-secondary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">🏖️ White Sand Beach</div>
+                        <div class="card-content">
+                            <div class="card-title">White Sand Beach</div>
+                            <span class="card-category">Beaches</span>
+                            <div class="card-description">Relax on pristine white sand beaches surrounding Yellow Leaf Bay with crystal clear waters.</div>
+                            <div class="card-info">
+                                <span class="card-price">Free</span>
+                                <span class="card-rating">⭐ 4.7 stars</span>
+                            </div>
+                            <div class="card-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('White Sand Beach')">Get Directions</button>
+                                <button class="btn-secondary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Plan Your Trip</h2>
+                <div class="info-section">
+                    <div class="info-card">
+                        <h3>💰 Currency</h3>
+                        <p>Taniti uses the US Dollar. Many businesses accept Euros and Yen.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>☀️ Best Time to Visit</h3>
+                        <p>Year-round tropical climate. Dry season offers the most sunshine.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🚗 Getting Around</h3>
+                        <p>Rental cars, public buses, taxis, and bike rentals available island-wide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ATTRACTIONS PAGE -->
+    <div id="attractions" class="page">
+        <div class="container">
+            <div class="section">
+                <h2>Attractions and Activities</h2>
+
+                <div class="filter-section">
+                    <input type="text" placeholder="Search attractions by name" id="attractionSearch">
+                    <select id="typeFilter">
+                        <option value="">Filter by Type</option>
+                        <option value="beaches">Beaches</option>
+                        <option value="nature">Nature</option>
+                        <option value="activities">Activities</option>
+                        <option value="dining">Dining</option>
+                        <option value="culture">Culture</option>
+                    </select>
+                    <select id="locationFilter">
+                        <option value="">Filter by Location</option>
+                        <option value="taniti-city">Taniti City</option>
+                        <option value="merriton">Merriton Landing</option>
+                        <option value="other">Other Areas</option>
+                    </select>
+                    <button onclick="filterAttractions()">Filter</button>
+                </div>
+
+                <div class="card-grid" id="attractionsGrid">
+                    <div class="card">
+                        <div class="card-image">🤿 Snorkeling Tour</div>
+                        <div class="card-content">
+                            <div class="card-title">Snorkeling Tour</div>
+                            <span class="card-category">Activities</span>
+                            <div class="location-badge">📍 Taniti City</div>
+                            <div class="card-info">
+                                <span class="card-price">$45-65</span>
+                                <span class="card-rating">⭐ 4.5</span>
+                            </div>
+                            <div class="card-description">Explore vibrant coral reefs and tropical marine life with experienced guides.</div>
+                            <div class="logistics-info">
+                                <strong>Hours:</strong> 8 AM - 4 PM Daily<br>
+                                <strong>Duration:</strong> 3-4 hours<br>
+                                <strong>Meeting Point:</strong> Yellow Leaf Bay Dock
+                            </div>
+                            <div class="card-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('Snorkeling Tour')">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">🌋 Volcano Hike</div>
+                        <div class="card-content">
+                            <div class="card-title">Volcano Hike</div>
+                            <span class="card-category">Nature</span>
+                            <div class="location-badge">📍 Mountain Area</div>
+                            <div class="card-info">
+                                <span class="card-price">$50-75</span>
+                                <span class="card-rating">⭐ 4.8</span>
+                            </div>
+                            <div class="card-description">Guided trek to active volcano with panoramic island views.</div>
+                            <div class="logistics-info">
+                                <strong>Hours:</strong> 6 AM - 2 PM<br>
+                                <strong>Duration:</strong> 5-6 hours<br>
+                                <strong>Difficulty:</strong> Moderate to Hard<br>
+                                <strong>Parking:</strong> Free at trailhead
+                            </div>
+                            <div class="card-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('Volcano Hike')">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">🧗 Rainforest Zip-line</div>
+                        <div class="card-content">
+                            <div class="card-title">Rainforest Zip-line</div>
+                            <span class="card-category">Activities</span>
+                            <div class="location-badge">📍 Merriton Landing</div>
+                            <div class="card-info">
+                                <span class="card-price">$40-60</span>
+                                <span class="card-rating">⭐ 4.6</span>
+                            </div>
+                            <div class="card-description">Thrilling zip-line adventure through tropical rainforest canopy.</div>
+                            <div class="logistics-info">
+                                <strong>Hours:</strong> 9 AM - 5 PM<br>
+                                <strong>Duration:</strong> 2-3 hours<br>
+                                <strong>Age Restriction:</strong> 5+ years<br>
+                                <strong>Parking:</strong> $5 per day
+                            </div>
+                            <div class="card-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('Rainforest Zip-line')">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">🎣 Chartered Fishing</div>
+                        <div class="card-content">
+                            <div class="card-title">Chartered Fishing Tour</div>
+                            <span class="card-category">Activities</span>
+                            <div class="location-badge">📍 Taniti City</div>
+                            <div class="card-info">
+                                <span class="card-price">$75-120</span>
+                                <span class="card-rating">⭐ 4.7</span>
+                            </div>
+                            <div class="card-description">Professional fishing guide with all equipment provided.</div>
+                            <div class="logistics-info">
+                                <strong>Hours:</strong> 5 AM - 1 PM (departures)<br>
+                                <strong>Duration:</strong> 6-8 hours<br>
+                                <strong>Includes:</strong> Guide, Equipment, Lunch<br>
+                                <strong>Meeting Point:</strong> Main Harbor Dock
+                            </div>
+                            <div class="card-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('Chartered Fishing Tour')">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">🏛️ History Museum</div>
+                        <div class="card-content">
+                            <div class="card-title">Local History Museum</div>
+                            <span class="card-category">Culture</span>
+                            <div class="location-badge">📍 Taniti City</div>
+                            <div class="card-info">
+                                <span class="card-price">$8-12</span>
+                                <span class="card-rating">⭐ 4.4</span>
+                            </div>
+                            <div class="card-description">Explore Taniti's rich cultural heritage and indigenous history.</div>
+                            <div class="logistics-info">
+                                <strong>Hours:</strong> 10 AM - 5 PM (Closed Mondays)<br>
+                                <strong>Guided Tour:</strong> 1.5 hours<br>
+                                <strong>Parking:</strong> Free lot adjacent<br>
+                                <strong>Accessibility:</strong> Wheelchair accessible
+                            </div>
+                            <div class="card-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('History Museum')">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-image">🏖️ White Sand Beach</div>
+                        <div class="card-content">
+                            <div class="card-title">White Sand Beach</div>
+                            <span class="card-category">Beaches</span>
+                            <div class="location-badge">📍 Taniti City</div>
+                            <div class="card-info">
+                                <span class="card-price">Free</span>
+                                <span class="card-rating">⭐ 4.7</span>
+                            </div>
+                            <div class="card-description">Pristine white sand and clear waters around Yellow Leaf Bay.</div>
+                            <div class="logistics-info">
+                                <strong>Hours:</strong> Sunrise to Sunset (24/7 access)<br>
+                                <strong>Parking:</strong> Free lot (100+ spaces)<br>
+                                <strong>Amenities:</strong> Restrooms, Showers, Lifeguards (seasonal)<br>
+                                <strong>Walking Distance:</strong> 0.5 km from city center
+                            </div>
+                            <div class="card-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('White Sand Beach')">Get Directions</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCOMMODATIONS PAGE -->
+    <div id="accommodations" class="page">
+        <div class="container">
+            <div class="section">
+                <h2>Where to Stay on Taniti</h2>
+
+                <div class="filter-section">
+                    <select id="typeFilterHotel">
+                        <option value="">Filter by Type</option>
+                        <option value="hotel">Hotel</option>
+                        <option value="resort">Resort</option>
+                        <option value="bed-breakfast">Bed & Breakfast</option>
+                        <option value="private">Private Home/Condo</option>
+                    </select>
+                    <select id="priceFilterHotel">
+                        <option value="">Filter by Price</option>
+                        <option value="budget">Budget</option>
+                        <option value="mid">Mid-Range</option>
+                        <option value="luxury">Luxury</option>
+                    </select>
+                    <button onclick="filterAccommodations()">Filter</button>
+                </div>
+
+                <div class="list-layout">
+                    <div class="list-item">
+                        <div class="list-item-image">🏨 Beachfront Resort</div>
+                        <div class="list-item-content">
+                            <h3>Beachfront Resort</h3>
+                            <div class="location-badge">📍 Taniti City - Beachfront</div>
+                            <p><strong>Type:</strong> 4-Star Resort | <strong>Rating:</strong> ⭐ 4.8 stars</p>
+                            <p><strong>Price:</strong> $200-250 per night</p>
+                            <p>Luxury beachfront resort with full amenities, pool, spa, and excellent dining options. Direct beach access.</p>
+                            <div class="logistics-info">
+                                <strong>Check-in:</strong> 3 PM | <strong>Check-out:</strong> 11 AM<br>
+                                <strong>Parking:</strong> Free valet and lot parking<br>
+                                <strong>Amenities:</strong> WiFi, Pool, Spa, Restaurant, Beach Bar, Concierge<br>
+                                <strong>Distance to Airport:</strong> 15 km (20-25 min drive)
+                            </div>
+                            <div class="list-item-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('Beachfront Resort')">Book Now</button>
+                                <button class="btn-secondary">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-item-image">🏨 Merriton Hotel</div>
+                        <div class="list-item-content">
+                            <h3>Merriton Landing Hotel</h3>
+                            <div class="location-badge">📍 Merriton Landing</div>
+                            <p><strong>Type:</strong> 3-Star Hotel | <strong>Rating:</strong> ⭐ 4.5 stars</p>
+                            <p><strong>Price:</strong> $120-150 per night</p>
+                            <p>Mid-range hotel in the vibrant Merriton Landing area, close to attractions and dining.</p>
+                            <div class="logistics-info">
+                                <strong>Check-in:</strong> 2 PM | <strong>Check-out:</strong> 10 AM<br>
+                                <strong>Parking:</strong> $8 per night (lot adjacent)<br>
+                                <strong>Amenities:</strong> WiFi, Restaurant, Bar, Business Center<br>
+                                <strong>Walking Distance:</strong> 200m to attractions & restaurants
+                            </div>
+                            <div class="list-item-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('Merriton Landing Hotel')">Book Now</button>
+                                <button class="btn-secondary">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-item-image">🏨 City Inn</div>
+                        <div class="list-item-content">
+                            <h3>Taniti City Inn</h3>
+                            <div class="location-badge">📍 Taniti City Center</div>
+                            <p><strong>Type:</strong> Budget Hotel | <strong>Rating:</strong> ⭐ 4.2 stars</p>
+                            <p><strong>Price:</strong> $60-85 per night</p>
+                            <p>Affordable accommodation in central Taniti City, walking distance to beaches and restaurants.</p>
+                            <div class="logistics-info">
+                                <strong>Check-in:</strong> 3 PM | <strong>Check-out:</strong> 11 AM<br>
+                                <strong>Parking:</strong> Street parking available (free)<br>
+                                <strong>Amenities:</strong> WiFi, Breakfast Included, 24hr Front Desk<br>
+                                <strong>Walking Distance:</strong> Beach 500m, Downtown 100m
+                            </div>
+                            <div class="list-item-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('Taniti City Inn')">Book Now</button>
+                                <button class="btn-secondary">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-item-image">🏠 Tropical B&B</div>
+                        <div class="list-item-content">
+                            <h3>Tropical Bed & Breakfast</h3>
+                            <div class="location-badge">📍 Taniti City - Residential</div>
+                            <p><strong>Type:</strong> Bed & Breakfast | <strong>Rating:</strong> ⭐ 4.6 stars</p>
+                            <p><strong>Price:</strong> $75-100 per night</p>
+                            <p>Charming family-owned bed and breakfast with personalized local hospitality and authentic experiences.</p>
+                            <div class="logistics-info">
+                                <strong>Check-in:</strong> 4 PM | <strong>Check-out:</strong> 9 AM<br>
+                                <strong>Parking:</strong> Free on-site parking<br>
+                                <strong>Amenities:</strong> WiFi, Breakfast Included, Local Tours Available<br>
+                                <strong>Special:</strong> Complimentary welcome drink & airport pickup available
+                            </div>
+                            <div class="list-item-buttons">
+                                <button class="btn-primary" onclick="showBookingConfirmation('Tropical Bed & Breakfast')">Book Now</button>
+                                <button class="btn-secondary">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRACTICAL INFORMATION PAGE -->
+    <div id="practical" class="page">
+        <div class="container">
+            <div class="section">
+                <h2>Plan Your Trip</h2>
+
+                <div class="text-section">
+                    <h3>How to Get to Taniti</h3>
+                    <p>Almost all visitors arrive to Taniti by air through our small airport that accommodates small jets and propeller planes. A small cruise ship docks in Yellow Leaf Bay once per week for overnight stays.</p>
+                    <p><strong>Airport Information:</strong> Ground transportation including rental cars, taxis, and hotel shuttles are available at the airport. Average travel time to city center is 20-25 minutes.</p>
+                    <div class="logistics-info">
+                        <strong>Airport Hours:</strong> 6 AM - 8 PM Daily<br>
+                        <strong>Car Rental:</strong> Available at terminal<br>
+                        <strong>Taxi Service:</strong> Approximately $30-35 to city center<br>
+                        <strong>Hotel Shuttles:</strong> Complimentary from most accommodations
+                    </div>
+
+                    <h3>Getting Around the Island</h3>
+                    <ul>
+                        <li><strong>Public Buses:</strong> Serve Taniti City and run 5 a.m. to 11 p.m. daily. $2-3 per ride.</li>
+                        <li><strong>Private Buses:</strong> Available for rest of the island. Arrange through your accommodation.</li>
+                        <li><strong>Rental Cars:</strong> Available from local agency near airport. $35-60 per day.</li>
+                        <li><strong>Taxis:</strong> Available in Taniti City. Metered service with standard rates.</li>
+                        <li><strong>Bikes:</strong> Available for rent from several vendors. $10-15 per day. Helmets required by law.</li>
+                        <li><strong>Walking:</strong> Taniti City is flat and very walkable; Merriton Landing area easy to explore on foot.</li>
+                    </ul>
+
+                    <h3>Essential Information</h3>
+                    <ul>
+                        <li><strong>Currency:</strong> US Dollar; many businesses accept Euros and Yen</li>
+                        <li><strong>Power Outlets:</strong> 120 volts (same as United States)</li>
+                        <li><strong>Drinking Age:</strong> 18 years old</li>
+                        <li><strong>Alcohol Service:</strong> Not allowed between midnight and 9:00 a.m.</li>
+                        <li><strong>Language:</strong> Many younger Tanitians speak fluent English; limited English in rural areas</li>
+                        <li><strong>Medical:</strong> One hospital and several clinics with multilingual staff</li>
+                        <li><strong>Safety:</strong> Violent crime is very rare; petty crimes increasing with tourism. Standard precautions recommended.</li>
+                        <li><strong>Holidays:</strong> Taniti enjoys many national holidays; attractions may be closed. Check calendar before booking.</li>
+                    </ul>
+
+                    <h3>Weather and Best Time to Visit</h3>
+                    <p>Taniti enjoys a tropical climate year-round with temperatures ranging from 75-85°F. The dry season (December-March) offers the most consistent sunshine, while the rainy season (June-September) features brief afternoon showers with lush green landscapes. Check seasonal information when planning your activities.</p>
+
+                    <h3>Dining Options</h3>
+                    <p>Taniti has diverse dining options to suit all budgets and preferences:</p>
+                    <ul>
+                        <li><strong>Local Cuisine:</strong> 5 restaurants serving fresh local fish and rice dishes ($8-18 per meal)</li>
+                        <li><strong>American-Style:</strong> 3 restaurants with familiar comfort food ($10-25 per meal)</li>
+                        <li><strong>Pan-Asian Cuisine:</strong> 2 restaurants featuring Thai, Vietnamese, and Japanese dishes ($12-30 per meal)</li>
+                        <li><strong>Supermarkets:</strong> 2 full-service supermarkets for groceries and supplies</li>
+                        <li><strong>Grocery Stores:</strong> 2 smaller markets for fresh local produce</li>
+                        <li><strong>24-Hour Convenience:</strong> 1 convenience store for late-night needs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <div class="container">
+            <div class="section">
+                <h2>Get in Touch</h2>
+
+                <div class="contact-info">
+                    <div>
+                        <h3>General Inquiries</h3>
+                        <p>Email: info@tanitourism.com</p>
+                        <p>Phone: +1 (555) 123-4567</p>
+                        <p>Hours: 8 AM - 6 PM (Local Time)</p>
+                    </div>
+                    <div>
+                        <h3>Accommodations</h3>
+                        <p>Email: hotels@tanitourism.com</p>
+                        <p>Phone: +1 (555) 987-6543</p>
+                        <p>Hours: 8 AM - 8 PM (Local Time)</p>
+                    </div>
+                    <div>
+                        <h3>Activity Bookings</h3>
+                        <p>Email: activities@tanitourism.com</p>
+                        <p>Phone: +1 (555) 234-5678</p>
+                        <p>Hours: 7 AM - 9 PM (Local Time)</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject">
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="booking">Booking Question</option>
+                            <option value="activity">Activity Inquiry</option>
+                            <option value="accommodation">Accommodation Question</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Your message"></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="submitContact()" style="width: 100%; padding: 0.8rem;">Send Message</button>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="info-card" style="margin-bottom: 1rem;">
+                        <h3>How far in advance should I book activities?</h3>
+                        <p>We recommend booking 1-2 weeks in advance, though last-minute bookings may be available. Popular activities during peak season (December-February) fill quickly, so advance booking is strongly recommended.</p>
+                    </div>
+                    <div class="info-card" style="margin-bottom: 1rem;">
+                        <h3>What is your cancellation policy?</h3>
+                        <p>Most activities and accommodations offer free cancellation up to 48 hours before your booking. Some premium experiences may require 72 hours notice. Check your specific booking terms for details.</p>
+                    </div>
+                    <div class="info-card" style="margin-bottom: 1rem;">
+                        <h3>Do I need a passport to visit Taniti?</h3>
+                        <p>US citizens typically do not need a passport for stays under 90 days. International visitors should check current travel requirements with your country's travel advisory and confirm with Taniti Immigration before arrival.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>What payment methods do you accept?</h3>
+                        <p>Major credit cards (Visa, Mastercard, American Express) accepted at most establishments. ATMs available in Taniti City and Merriton Landing. Some businesses accept US dollars, Euros, and Yen. Booking confirmations include payment details.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <h2>✅ Booking Confirmed!</h2>
+            <p><strong id="activityName">Your activity</strong> has been successfully booked.</p>
+            <p style="color: #34a853; font-weight: bold;">Confirmation reference: #TANITI-2026-<span id="refNumber"></span></p>
+            <p><strong>Next Steps:</strong></p>
+            <ul>
+                <li>Check your email for confirmation details</li>
+                <li>Print or save your confirmation reference</li>
+                <li>Arrive 15 minutes early for your activity</li>
+                <li>Bring valid ID and any necessary documents</li>
+            </ul>
+            <p style="margin-top: 1rem; color: #666;">A detailed confirmation email with itinerary, directions, and contact information will be sent to you shortly.</p>
+            <button onclick="closeBookingModal()">Continue Browsing</button>
+        </div>
+    </div>
+
+   <footer>
+    <p>&copy; 2026 Taniti Tourism Board. All rights reserved.</p>
+    <p>Contact: info@tanitourism.com | Phone: +1 (555) 123-4567</p>
+    <p>Island information sourced from User Experience Design (D479)[2]</p>
+    <p>Feedback? <a href="#contact" onclick="showPage('contact')">Contact us here</a></p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showBookingConfirmation(activityName) {
+            document.getElementById('activityName').textContent = activityName;
+            document.getElementById('refNumber').textContent = Math.random().toString(36).substr(2, 9).toUpperCase();
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value;
+            if (searchTerm) {
+                showPage('attractions');
+            }
+        }
+
+        function filterAttractions() {
+            showPage('attractions');
+        }
+
+        function filterAccommodations() {
+            showPage('accommodations');
+        }
+
+        function submitContact() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                alert('Thank you for your message! We will contact you shortly at ' + email);
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('message').value = '';
+                document.getElementById('subject').value = '';
+            } else {
+                alert('Please fill in all fields.');
+            }
+        }
+    </script>
+</body>
+</html>
